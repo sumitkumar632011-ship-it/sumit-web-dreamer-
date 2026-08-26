@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sumit Web Dreamer — Template Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#050816;color:#fff;overflow-x:hidden}
+header{position:sticky;top:0;z-index:1000;background:#080d1c;border-bottom:1px solid #263044}
+.navbar{max-width:1100px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold}.logo span,.green{color:#4ade80}
+nav{display:flex;gap:25px}nav a{color:#cbd5e1;text-decoration:none}nav a:hover{color:#4ade80}
+.hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;background:radial-gradient(circle at top,#1d4ed8,#081225 45%,#050816 75%)}
+.hero-content{max-width:800px}.badge{display:inline-block;padding:8px 16px;border:1px solid #2563eb;border-radius:30px;color:#86efac;margin-bottom:25px;font-size:13px}
+.hero h1{font-size:60px;line-height:1.05;margin-bottom:20px}.hero p{color:#aeb9cf;font-size:17px;line-height:1.7;max-width:650px;margin:auto}
+.buttons{margin-top:30px}.btn{display:inline-block;padding:13px 22px;border-radius:9px;border:none;cursor:pointer;font-weight:bold;margin:5px;text-decoration:none;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.primary{background:#22c55e;color:white}.secondary{background:#111827;color:white;border:1px solid #374151}.blue{background:#2563eb;color:white}
+section{padding:80px 20px}.container{max-width:1100px;margin:auto}.heading{text-align:center;margin-bottom:45px}.heading span{color:#4ade80;font-size:12px;letter-spacing:3px}.heading h2{font-size:38px;margin:12px 0}.heading p{color:#8f9bb2;line-height:1.6}
+.features,.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feature,.template-card,.editor,.live-preview{background:#0d1427;border:1px solid #1f2937;border-radius:16px}
+.feature{padding:30px;text-align:center}.feature-icon{font-size:35px;margin-bottom:15px}.feature h3{margin-bottom:10px}.feature p,.template-info p{color:#8f9bb2;line-height:1.6}
+.templates{background:#080d1c}.categories{text-align:center;margin-bottom:35px}.category-btn{padding:11px 20px;margin:4px;border:1px solid #374151;border-radius:30px;background:#0d1427;color:white;cursor:pointer}.category-btn.active{background:#22c55e;border-color:#22c55e}
+.template-card{overflow:hidden;transition:.2s}.template-card:hover{border-color:#4ade80;transform:translateY(-5px)}
+.preview{height:190px;padding:20px;display:flex;align-items:center;justify-content:center;background:#172554}
+.template-card:nth-child(2) .preview{background:#064e3b}.template-card:nth-child(3) .preview{background:#4c1d95}.template-card:nth-child(4) .preview{background:#7f1d1d}.template-card:nth-child(5) .preview{background:#713f12}.template-card:nth-child(6) .preview{background:#164e63}
+.mini-site{width:85%;height:135px;background:white;color:#111827;border-radius:8px;overflow:hidden}.mini-top{height:18px;background:#111827}.mini-content{padding:15px}.mini-content h4{margin-bottom:8px}.mini-line{width:70%;height:6px;background:#d1d5db;margin:6px 0;border-radius:5px}.mini-button{width:60px;height:18px;background:#22c55e;margin-top:10px;border-radius:4px}
+.template-info{padding:22px}.template-info h3{margin-bottom:8px}.price{color:#4ade80;font-size:22px;font-weight:bold;margin:15px 0}
+.customizer{display:none;background:#050816}.customizer.show{display:block}.customizer-grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:25px}
+.editor,.live-preview{padding:25px}.editor h3{margin-bottom:20px}.form-group{margin-bottom:18px}.form-group label{display:block;color:#aeb9cf;font-size:13px;margin-bottom:7px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;background:#050816;color:white;border:1px solid #273244;border-radius:8px}.form-group textarea{height:100px;resize:vertical}
+.live-text{color:#4ade80;float:right}.website-preview{margin-top:20px;min-height:470px;background:white;color:#111827;border-radius:10px;overflow:hidden}
+.preview-header{background:#2563eb;color:white;padding:20px;display:flex;justify-content:space-between}.preview-header strong{color:#86efac}
+.preview-content{min-height:410px;padding:40px;display:flex;align-items:center;justify-content:center;text-align:center}.preview-content h1{font-size:42px;margin-bottom:15px}.preview-content p{color:#64748b;line-height:1.6;max-width:650px}
+.preview-projects{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}.project-chip{padding:10px 15px;border-radius:8px;background:#e2e8f0;color:#334155}
+.checkout{display:none;background:#080d1c}.checkout.show{display:block}.checkout-box{max-width:650px;margin:auto;background:#0d1427;border:1px solid #263044;border-radius:18px;padding:30px}
+.order-summary{padding:20px;background:#050816;border-radius:12px;margin:20px 0}.order-row{display:flex;justify-content:space-between;margin:10px 0;color:#cbd5e1}.total{font-size:24px;font-weight:bold;color:#4ade80;border-top:1px solid #263044;padding-top:15px}
+.delivery{display:none;background:#050816}.delivery.show{display:block}.delivery-box{max-width:800px;margin:auto;background:#0d1427;border:1px solid #1f2937;border-radius:18px;padding:35px;text-align:center}.delivery-box h2{font-size:34px;margin-bottom:12px}.delivery-actions{margin-top:25px}
+.contact{background:#080d1c}.contact-box{max-width:650px;margin:auto;background:#0d1427;border:1px solid #1f2937;border-radius:16px;padding:30px}.contact-box input,.contact-box textarea{width:100%;padding:13px;margin-bottom:15px;background:#050816;color:white;border:1px solid #273244;border-radius:8px}.contact-box textarea{height:130px}
+footer{text-align:center;padding:30px 20px;color:#718096;border-top:1px solid #1f2937}footer span{color:#4ade80}
+.notice{font-size:13px;color:#94a3b8;line-height:1.6;margin-top:15px}.success{color:#86efac}.url-box{background:#050816;border:1px solid #263044;border-radius:10px;padding:15px;margin-top:18px;word-break:break-all;color:#93c5fd}
+@media(max-width:800px){.hero h1{font-size:45px}.customizer-grid{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:550px){.hero h1{font-size:36px}.heading h2{font-size:30px}.navbar{padding:15px}.preview-content h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo">Sumit <span>Web Dreamer</span></div>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#templates">Templates</a><a href="#contact">Contact</a></nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="badge">WEBSITE TEMPLATE STORE</div>
+<h1>Build Your <span class="green">Dream Website</span></h1>
+<p>Choose a template, customize it live, preview your changes and get your finished website.</p>
+<div class="buttons"><a href="#templates" class="btn primary">Explore Templates</a><a href="#about" class="btn secondary">How It Works</a></div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="heading"><span>HOW IT WORKS</span><h2>From Template to Website</h2><p>Pick a design, customize it and get your final website.</p></div>
+<div class="features">
+<div class="feature"><div class="feature-icon">🎨</div><h3>1. Choose</h3><p>Select the template that fits your style.</p></div>
+<div class="feature"><div class="feature-icon">✏️</div><h3>2. Customize</h3><p>Change your name, heading, description, projects and theme.</p></div>
+<div class="feature"><div class="feature-icon">🚀</div><h3>3. Get Website</h3><p>Preview your finished site and download the generated HTML after checkout.</p></div>
+</div>
+</div>
+</section>
+
+<section class="templates" id="templates">
+<div class="container">
+<div class="heading"><span>OUR COLLECTION</span><h2>Website Templates</h2><p>Every card below is connected to the customizer.</p></div>
+<div class="categories">
+<button class="category-btn active" onclick="filterTemplates('all',this)">All</button>
+<button class="category-btn" onclick="filterTemplates('business',this)">Business</button>
+<button class="category-btn" onclick="filterTemplates('portfolio',this)">Portfolio</button>
+<button class="category-btn" onclick="filterTemplates('personal',this)">Personal</button>
+</div>
+<div class="template-grid" id="templateGrid"></div>
+</div>
+</section>
+
+<section class="customizer" id="customizer">
+<div class="container">
+<div class="heading"><span>CUSTOMIZE</span><h2 id="customizerTitle">Website Customizer</h2><p>Make changes and see the selected template update instantly.</p></div>
+<div class="customizer-grid">
+<div class="editor">
+<h3>Edit Website</h3>
+<div class="form-group"><label>Website Name</label><input id="websiteName" value="My Website" oninput="updatePreview()"></div>
+<div class="form-group"><label>Main Heading</label><input id="websiteHeading" value="Welcome to My Website" oninput="updatePreview()"></div>
+<div class="form-group"><label>Description</label><textarea id="websiteDescription" oninput="updatePreview()">Create an amazing website.</textarea></div>
+<div class="form-group"><label>Projects / Services</label><input id="websiteProjects" value="Project One, Project Two, Project Three" oninput="updatePreview()"></div>
+<div class="form-group"><label>Theme</label><select id="websiteTheme" onchange="updatePreview()"><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option><option value="red">Red</option></select></div>
+<button class="btn primary" onclick="saveProgress()">Save Progress</button>
+<button class="btn blue" onclick="showCheckout()">Preview & Buy ₹99</button>
+<button class="btn secondary" onclick="closeCustomizer()">Close</button>
+</div>
+<div class="live-preview">
+<h3>Live Preview <span class="live-text">LIVE</span></h3>
+<div class="website-preview" id="websitePreview"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="checkout" id="checkout">
+<div class="container">
+<div class="heading"><span>CHECKOUT</span><h2>Complete Your Order</h2><p>This demo checkout is ready to be connected to a real payment gateway.</p></div>
+<div class="checkout-box">
+<h3>Order Summary</h3>
+<div class="order-summary">
+<div class="order-row"><span>Template</span><strong id="checkoutTemplate">—</strong></div>
+<div class="order-row"><span>Customization</span><span>Included</span></div>
+<div class="order-row total"><span>Total</span><span>₹99</span></div>
+</div>
+<button class="btn primary" onclick="demoPayment()">Pay ₹99 & Get Website</button>
+<button class="btn secondary" onclick="backToCustomizer()">Back to Customize</button>
+<p class="notice">Demo mode: clicking the payment button simulates a successful payment. For real customers, this button must be connected to a real payment gateway and server-side payment verification.</p>
+</div>
+</div>
+</section>
+
+<section class="delivery" id="delivery">
+<div class="container">
+<div class="delivery-box">
+<div style="font-size:55px">🎉</div>
+<h2>Website Ready!</h2>
+<p class="success">Your customized template has been generated successfully.</p>
+<div class="url-box" id="deliveryInfo">Your generated website is ready.</div>
+<div class="delivery-actions">
+<button class="btn primary" onclick="openGeneratedPreview()">🌐 View Website</button>
+<button class="btn blue" onclick="downloadWebsite()">📥 Download Website</button>
+<button class="btn secondary" onclick="startOver()">Choose Another Template</button>
+</div>
+<p class="notice">The current version generates the finished HTML in the browser. A real live URL and real payment verification require a backend/hosting setup.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="heading"><span>CONTACT</span><h2>Get In Touch</h2><p>Have a question? Send us a message.</p></div>
+<div class="contact-box">
+<input id="contactName" placeholder="Your Name"><input id="contactEmail" type="email" placeholder="Your Email"><textarea id="contactMessage" placeholder="Your Message"></textarea>
+<button class="btn primary" onclick="sendMessage()">Send Message</button>
+</div>
+</div>
+</section>
+
+<footer><p>© 2026 <span>Sumit Web Dreamer</span></p></footer>
+
+<script>
+const templates=[
+{id:1,name:"Business Pro",category:"business",price:199,desc:"Professional website for businesses.",accent:"#2563eb",style:"business"},
+{id:2,name:"Creative Portfolio",category:"portfolio",price:99,desc:"Show your projects and creative work.",accent:"#16a34a",style:"portfolio"},
+{id:3,name:"Personal Space",category:"personal",price:159,desc:"A simple website for your personal profile.",accent:"#7c3aed",style:"personal"},
+{id:4,name:"Digital Agency",category:"business",price:199,desc:"Modern website for a digital agency.",accent:"#dc2626",style:"agency"},
+{id:5,name:"Designer Portfolio",category:"portfolio",price:99,desc:"Stylish portfolio for designers.",accent:"#ca8a04",style:"designer"},
+{id:6,name:"Personal Blog",category:"personal",price:159,desc:"Clean template for sharing your stories.",accent:"#0891b2",style:"blog"}
+];
+
+let selectedTemplate=null;
+let generatedHTML="";
+
+function renderTemplates(list=templates){
+const grid=document.getElementById("templateGrid");
+grid.innerHTML="";
+list.forEach(t=>{
+const card=document.createElement("div");
+card.className="template-card";
+card.dataset.category=t.category;
+card.innerHTML=`
+<div class="preview" style="background:${t.accent}33">
+<div class="mini-site"><div class="mini-top" style="background:${t.accent}"></div>
+<div class="mini-content"><h4>${escapeHTML(t.name)}</h4><div class="mini-line"></div><div class="mini-line"></div><div class="mini-button" style="background:${t.accent}"></div></div></div>
+</div>
+<div class="template-info"><h3>${escapeHTML(t.name)}</h3><p>${escapeHTML(t.desc)}</p><div class="price">₹${t.price}</div>
+<button class="btn primary" onclick="openCustomizer(${t.id})">Customize</button>
+<button class="btn secondary" onclick="quickPreview(${t.id})">Preview</button></div>`;
+grid.appendChild(card);
+});
+}
+
+function filterTemplates(category,btn){
+document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.querySelectorAll(".template-card").forEach(card=>{
+card.style.display=(category==="all"||card.dataset.category===category)?"":"none";
+});
+}
+
+function openCustomizer(id){
+selectedTemplate=templates.find(t=>t.id===id);
+if(!selectedTemplate)return;
+document.getElementById("customizerTitle").textContent=selectedTemplate.name+" Customizer";
+document.getElementById("websiteName").value=selectedTemplate.name;
+document.getElementById("websiteHeading").value=getDefaultHeading(selectedTemplate.style);
+document.getElementById("websiteDescription").value=selectedTemplate.desc;
+document.getElementById("websiteProjects").value="Project One, Project Two, Project Three";
+document.getElementById("websiteTheme").value=themeFromAccent(selectedTemplate.accent);
+document.getElementById("customizer").classList.add("show");
+document.getElementById("checkout").classList.remove("show");
+document.getElementById("delivery").classList.remove("show");
+updatePreview();
+document.getElementById("customizer").scrollIntoView({behavior:"smooth"});
+}
+
+function quickPreview(id){
+openCustomizer(id);
+setTimeout(()=>document.getElementById("customizer").scrollIntoView({behavior:"smooth"}),50);
+}
+
+function closeCustomizer(){document.getElementById("customizer").classList.remove("show")}
+
+function getDefaultHeading(style){
+if(style==="business")return"Grow Your Business";
+if(style==="portfolio"||style==="designer")return"Hi, I'm a Creative Professional";
+if(style==="agency")return"We Build Digital Experiences";
+if(style==="blog")return"Welcome to My Blog";
+return"Welcome to My Personal Website";
+}
+
+function themeFromAccent(a){
+if(a==="#16a34a")return"green";
+if(a==="#7c3aed")return"purple";
+if(a==="#dc2626")return"red";
+return"blue";
+}
+
+function getTheme(){
+const v=document.getElementById("websiteTheme").value;
+return {blue:"#2563eb",green:"#16a34a",purple:"#7c3aed",red:"#dc2626"}[v]||"#2563eb";
+}
+
+function updatePreview(){
+if(!selectedTemplate)return;
+const name=document.getElementById("websiteName").value.trim()||selectedTemplate.name;
+const heading=document.getElementById("websiteHeading").value.trim()||"Welcome";
+const desc=document.getElementById("websiteDescription").value.trim()||"Your website description.";
+const projects=document.getElementById("websiteProjects").value.split(",").map(x=>x.trim()).filter(Boolean);
+const accent=getTheme();
+const projectHTML=projects.map(p=>`<span class="project-chip">${escapeHTML(p)}</span>`).join("");
+let extra="";
+if(selectedTemplate.style==="business"||selectedTemplate.style==="agency"){
+extra=`<div class="preview-projects">${projectHTML}</div>`;
+}else if(selectedTemplate.style==="blog"){
+extra=`<div class="preview-projects">${projectHTML}</div>`;
+}else{
+extra=`<div class="preview-projects">${projectHTML}</div>`;
+}
+document.getElementById("websitePreview").innerHTML=`
+<div class="preview-header" style="background:${accent}"><strong>${escapeHTML(name)}</strong><span>Home</span></div>
+<div class="preview-content"><div>
+<h1>${escapeHTML(heading)}</h1><p>${escapeHTML(desc)}</p>${extra}
+</div></div>`;
+}
+
+function showCheckout(){
+if(!selectedTemplate){alert("Please select a template first.");return}
+updatePreview();
+document.getElementById("checkoutTemplate").textContent=selectedTemplate.name+" — ₹"+selectedTemplate.price;
+document.getElementById("customizer").classList.remove("show");
+document.getElementById("checkout").classList.add("show");
+document.getElementById("delivery").classList.remove("show");
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function backToCustomizer(){
+document.getElementById("checkout").classList.remove("show");
+document.getElementById("customizer").classList.add("show");
+document.getElementById("customizer").scrollIntoView({behavior:"smooth"});
+}
+
+function demoPayment(){
+if(!selectedTemplate)return;
+generatedHTML=buildGeneratedWebsite();
+document.getElementById("checkout").classList.remove("show");
+document.getElementById("delivery").classList.add("show");
+document.getElementById("deliveryInfo").innerHTML="<strong>"+escapeHTML(document.getElementById("websiteName").value||selectedTemplate.name)+"</strong><br>Order complete in demo mode.<br>Click View Website or Download Website.";
+document.getElementById("delivery").scrollIntoView({behavior:"smooth"});
+}
+
+function buildGeneratedWebsite(){
+const name=document.getElementById("websiteName").value.trim()||selectedTemplate.name;
+const heading=document.getElementById("websiteHeading").value.trim()||"Welcome";
+const desc=document.getElementById("websiteDescription").value.trim()||"Your website description.";
+const projects=document.getElementById("websiteProjects").value.split(",").map(x=>x.trim()).filter(Boolean);
+const accent=getTheme();
+const chips=projects.map(p=>`<span class="chip">${escapeHTML(p)}</span>`).join("");
+return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${escapeHTML(name)}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a}
+header{background:${accent};color:#fff;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header strong{color:#dcfce7;font-size:20px}header span{font-size:14px}
+main{min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.wrap{max-width:850px}.tag{display:inline-block;padding:8px 14px;border-radius:30px;background:#e2e8f0;color:#475569;margin-bottom:20px}
+h1{font-size:52px;margin:0 0 20px}p{font-size:18px;color:#475569;line-height:1.7}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.chip{padding:11px 16px;background:#e2e8f0;border-radius:10px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;border-top:1px solid #e2e8f0}
+@media(max-width:600px){h1{font-size:36px}header{padding:18px 20px}}
+</style></head>
+<body>
+<header><strong>${escapeHTML(name)}</strong><span>Home</span></header>
+<main><div class="wrap"><div class="tag">${escapeHTML(selectedTemplate.name)}</div><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(desc)}</p><div class="chips">${chips}</div></div></main>
+<footer>Created with Sumit Web Dreamer</footer>
+</body></html>`;
+}
+
+function openGeneratedPreview(){
+if(!generatedHTML)generatedHTML=buildGeneratedWebsite();
+const win=window.open("","_blank");
+if(!win){alert("Your browser blocked the new tab. Allow pop-ups and try again.");return}
+win.document.open();win.document.write(generatedHTML);win.document.close();
+}
+
+function downloadWebsite(){
+if(!generatedHTML)generatedHTML=buildGeneratedWebsite();
+const blob=new Blob([generatedHTML],{type:"text/html"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+const safe=(document.getElementById("websiteName").value||"my-website").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+a.href=url;a.download=(safe||"my-website")+".html";a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function saveProgress(){
+const data={templateId:selectedTemplate?.id||null,name:document.getElementById("websiteName").value,heading:document.getElementById("websiteHeading").value,description:document.getElementById("websiteDescription").value,projects:document.getElementById("websiteProjects").value,theme:document.getElementById("websiteTheme").value};
+localStorage.setItem("swdProgress",JSON.stringify(data));
+alert("Progress saved on this browser.");
+}
+
+function startOver(){
+document.getElementById("delivery").classList.remove("show");
+document.getElementById("templates").scrollIntoView({behavior:"smooth"});
+}
+
+function sendMessage(){
+const n=document.getElementById("contactName").value.trim(),e=document.getElementById("contactEmail").value.trim(),m=document.getElementById("contactMessage").value.trim();
+if(!n||!e||!m){alert("Please fill all the fields.");return}
+alert("Thank you, "+n+"! In the production version, this form will send to your email/backend.");
+document.getElementById("contactName").value="";document.getElementById("contactEmail").value="";document.getElementById("contactMessage").value="";
+}
+
+function escapeHTML(str){
+return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+window.addEventListener("load",()=>{
+renderTemplates();
+const saved=localStorage.getItem("swdProgress");
+if(saved){try{
+const d=JSON.parse(saved);
+if(d.templateId)selectedTemplate=templates.find(t=>t.id===d.templateId)||null;
+if(selectedTemplate){
+document.getElementById("websiteName").value=d.name||selectedTemplate.name;
+document.getElementById("websiteHeading").value=d.heading||getDefaultHeading(selectedTemplate.style);
+document.getElementById("websiteDescription").value=d.description||selectedTemplate.desc;
+document.getElementById("websiteProjects").value=d.projects||"Project One, Project Two, Project Three";
+document.getElementById("websiteTheme").value=d.theme||themeFromAccent(selectedTemplate.accent);
+updatePreview();
+}
+}catch(e){}}
+});
+</script>
+</body>
+</html>
